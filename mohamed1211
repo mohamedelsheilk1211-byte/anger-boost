@@ -1,0 +1,164 @@
+anger-boost/
+├── app/
+│   ├── layout.js
+│   ├── page.js
+│   ├── globals.css
+│   ├── admin/
+│   │   └── page.js
+│   └── components/
+│       ├── Header.js
+│       ├── Footer.js
+│       ├── ProductCard.js
+│       ├── Banner.js
+│       └── Cart.js
+├── public/
+│   └── logo.png
+├── package.json
+├── next.config.js
+├── tailwind.config.js
+├── postcss.config.js
+{
+  "name": "anger-boost",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "^3.4.3",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+}
+
+module.exports = nextConfig
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}"
+  ],
+  theme: {
+    extend: {
+      colors: {
+        angerRed: "#E63946",
+        angerBlue: "#1D3557"
+      }
+    },
+  },
+  plugins: [],
+}
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+}
+import './globals.css'
+import Header from './components/Header'
+import Footer from './components/Footer'
+
+export const metadata = {
+  title: 'Anger Boost',
+  description: 'Supplements Store for the Middle East',
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" dir="ltr">
+      <body className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-grow">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
+import Banner from './components/Banner'
+import ProductCard from './components/ProductCard'
+
+const products = [
+  { id: 1, name: "Whey Protein", price: "$49.99", img: "https://via.placeholder.com/200" },
+  { id: 2, name: "Pre-Workout", price: "$34.99", img: "https://via.placeholder.com/200" },
+  { id: 3, name: "Fat Burner", price: "$29.99", img: "https://via.placeholder.com/200" },
+]
+
+export default function Home() {
+  return (
+    <div className="p-6">
+      <Banner />
+      <h2 className="text-2xl font-bold mt-6">🔥 Trending Supplements</h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        {products.map(p => (
+          <ProductCard key={p.id} product={p} />
+        ))}
+      </div>
+    </div>
+  )
+}
+export default function Admin() {
+  return (
+    <div className="p-6">
+      <h1 className="text-3xl font-bold">📊 Admin Dashboard</h1>
+      <p>Orders: 152</p>
+      <p>Revenue: $12,430</p>
+      <p>Best Seller: Whey Protein</p>
+      <p>Low Stock: Pre-Workout (5 left)</p>
+    </div>
+  )
+}
+import Link from 'next/link'
+
+export default function Header() {
+  return (
+    <header className="bg-angerRed text-white p-4 flex justify-between">
+      <h1 className="text-xl font-bold">⚡ Anger Boost</h1>
+      <nav className="space-x-4">
+        <Link href="/">Home</Link>
+        <Link href="/admin">Admin</Link>
+      </nav>
+    </header>
+  )
+}
+export default function Footer() {
+  return (
+    <footer className="bg-angerBlue text-white p-4 text-center">
+      © {new Date().getFullYear()} Anger Boost | Shipping across the Middle East
+    </footer>
+  )
+}
+export default function ProductCard({ product }) {
+  return (
+    <div className="bg-white shadow p-4 rounded">
+      <img src={product.img} alt={product.name} className="w-full h-40 object-cover" />
+      <h3 className="text-lg font-bold mt-2">{product.name}</h3>
+      <p className="text-angerRed font-semibold">{product.price}</p>
+      <button className="bg-angerBlue text-white px-4 py-2 mt-2 rounded">Add to Cart</button>
+    </div>
+  )
+}
+export default function Banner() {
+  return (
+    <div className="bg-gradient-to-r from-angerRed to-angerBlue text-white p-6 rounded-lg text-center">
+      <h2 className="text-2xl font-bold">💥 Big Sale! 20% OFF All Supplements</h2>
+      <p>Offer valid for 48 hours only.</p>
+    </div>
+  )
+}
